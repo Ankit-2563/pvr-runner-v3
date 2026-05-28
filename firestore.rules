@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /scores/{mobile} {
+      allow read: if true;
+      allow create: if mobile.matches('[0-9]{10}') && isValidScore(request.resource.data);
+      allow update: if mobile.matches('[0-9]{10}')
+        && isValidScore(request.resource.data)
+        && request.resource.data.score >= resource.data.score;
+    }
+  }
+
+  function isValidScore(data) {
+    return data.keys().hasAll(['name', 'city', 'playerHash', 'score', 'timestamp'])
+      && data.name is string
+      && data.name.size() > 0
+      && data.name.size() <= 100
+      && data.city is string
+      && data.city.size() > 0
+      && data.city.size() <= 100
+      && data.playerHash is string
+      && data.playerHash.size() == 10
+      && data.playerHash.matches('[0-9A-F]{10}')
+      && data.score is number
+      && data.score >= 0
+      && data.score <= 100000
+      && data.score == int(data.score)
+      && data.timestamp is timestamp;
+  }
+}

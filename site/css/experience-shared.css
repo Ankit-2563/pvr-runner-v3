@@ -1,0 +1,154 @@
+/* Shared layout + utilities used across Ticket Chaser pages */
+
+.experience-app {
+  min-height: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  box-sizing: border-box;
+  --experience-cta-img-height: clamp(2.75rem, 12vw, 4.25rem);
+  --page-pad-inline: clamp(0.5rem, 5vw, 2rem);
+  --page-pad-bottom: clamp(1rem, 5dvh, 3rem);
+  --brand-logo-w: clamp(6.5rem, 48vw, 12.75rem);
+  --brand-logo-drop: 2%;
+  --brand-logo-top: calc(0.625rem + env(safe-area-inset-top, 0px) + var(--brand-logo-drop));
+  --brand-logo-band: calc(var(--brand-logo-top) + var(--brand-logo-w) * 0.31);
+}
+
+.experience-app > [data-screen] {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.experience-app > [data-screen].is-active {
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-app > [data-screen] > * {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/*
+ * Image CTAs: identical rendered height everywhere (explicit px/rem, not % of varying-width parents).
+ * min/max-height lock avoids max-width:100% collapsing one asset shorter inside narrow flex slots.
+ */
+.intro-screen__play img,
+.registration-screen__submit img,
+.leaderboard-screen__cta img,
+.win-result-screen__cta img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: var(--experience-cta-img-height);
+  min-height: var(--experience-cta-img-height);
+  max-height: var(--experience-cta-img-height);
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.music-toggle {
+  position: fixed;
+  top: calc(0.5rem + env(safe-area-inset-top, 0px));
+  right: calc(0.5rem + env(safe-area-inset-right, 0px));
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(2rem, 9vw, 2.5rem);
+  height: clamp(2rem, 9vw, 2.5rem);
+  padding: 0;
+  border: 2px solid #e85a1a;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 249, 238, 0.97) 0%, rgba(255, 244, 220, 0.97) 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  color: #6b1800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle__icon {
+  display: block;
+  width: clamp(0.95rem, 4.5vw, 1.2rem);
+  height: clamp(0.95rem, 4.5vw, 1.2rem);
+}
+
+.music-toggle--off {
+  color: #8a3a18;
+  opacity: 0.85;
+}
+
+.music-toggle:active {
+  transform: scale(0.97);
+}
+
+.experience-brand-logo {
+  position: absolute;
+  top: var(--brand-logo-top);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: var(--brand-logo-w);
+  height: auto;
+  max-width: 96vw;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.experience-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  align-self: center;
+  padding: 0 1.1rem;
+  min-height: var(--experience-cta-img-height);
+  max-height: var(--experience-cta-img-height);
+  height: var(--experience-cta-img-height);
+  border: none;
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 3.8vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff9f1c 0%, #ff6b35 50%, #f72585 100%);
+  color: #0b0b0c;
+  margin-top: auto;
+}
+
+.experience-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.experience-secondary {
+  margin-top: 0.75rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}

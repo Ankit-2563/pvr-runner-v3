@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en" data-music="part1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>PVR INOX · The Ticket Chaser</title>
+    <link rel="icon" href="data:," />
+    <script
+      src="site/js/lib/mobile-gate.js"
+      data-desktop-page="site/pages/desktop.html"
+      data-entry-page="index.html"
+    ></script>
+    <link rel="stylesheet" href="site/css/base.css" />
+    <link rel="stylesheet" href="site/css/experience-shared.css" />
+    <link rel="stylesheet" href="site/css/pages/intro.css" />
+    <link rel="stylesheet" href="site/css/pages/registration.css" />
+    <link rel="stylesheet" href="site/css/pages/how-to-play.css" />
+    <link rel="stylesheet" href="site/css/pages/gameplay.css" />
+    <link rel="stylesheet" href="site/css/pages/win.css" />
+    <link rel="stylesheet" href="site/css/pages/lose.css" />
+    <link rel="stylesheet" href="site/css/pages/leaderboard.css" />
+    <link rel="prefetch" href="site/assets/ticket-chaser/3d/scene.glb" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <button type="button" id="music-toggle" class="music-toggle" aria-pressed="true" aria-label="Turn audio off"></button>
+    <div class="experience-app">
+      <div data-screen="intro" class="experience-screen is-active" aria-hidden="false">
+        <!-- Small Screen Intro Layout (Client-provided) -->
+        <section class="intro-screen intro-screen--small" aria-labelledby="intro-title-hidden-small">
+          <div
+            class="intro-screen__bg"
+            style="background-image: url(site/assets/ticket-chaser/ui/intro/intro-bg.webp)"
+            aria-hidden="true"
+          ></div>
+          <img
+            class="experience-brand-logo"
+            src="site/assets/ticket-chaser/ui/intro/pvr-inox-logo.webp"
+            alt="PVR INOX"
+            width="272"
+            height="80"
+            decoding="async"
+            draggable="false"
+          />
+          <div class="intro-screen__layer">
+            <h1 id="intro-title-hidden-small" class="visually-hidden">
+              The Ticket Chaser — PVR INOX Summer Carnival
+            </h1>
+            <div class="intro-screen__col intro-screen__col--board intro-screen__col--spacer" aria-hidden="true"></div>
+            <div class="intro-screen__col intro-screen__col--copy intro-screen__col--spacer" aria-hidden="true"></div>
+            <div class="intro-screen__col intro-screen__col--cta">
+              <a href="#" data-goto="registration" class="intro-screen__play" aria-label="Play now">
+                <img
+                  src="site/assets/ticket-chaser/ui/intro/s1-button.webp"
+                  alt=""
+                  width="340"
+                  height="84"
+                  decoding="async"
+                  draggable="false"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Big Screen Intro Layout (Developer-created) -->
+        <section class="intro-screen intro-screen--big" aria-labelledby="intro-title-hidden-big">
+          <!-- Backdrop Scenery with built-in sky flags -->
+          <div
+            class="intro-screen__bg"
+            style="background-image: url(site/assets/ticket-chaser/ui/intro/s1-bg.webp); background-position: center bottom;"
+            aria-hidden="true"
+          ></div>
+
+          <h1 id="intro-title-hidden-big" class="visually-hidden">
+            The Ticket Chaser — PVR INOX Summer Carnival
+          </h1>
+
+          <!-- Main Layout Container (Full Height, Flex Column stacked compactly from the top) -->
+          <div class="intro-layout"
+               style="padding-left: var(--screen-px); padding-right: var(--screen-px); padding-bottom: var(--safe-bottom); padding-top: env(safe-area-inset-top, 0px);">
+            
+            <!-- Logo Zone -->
+            <div class="intro-logo-zone" style="margin-top: var(--logo-mt); height: 48px;">
+              <img
+                src="site/assets/ticket-chaser/ui/intro/pvr-inox-logo.webp"
+                alt="PVR INOX"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+
+            <!-- Hero Image Zone -->
+            <div class="intro-hero-zone" style="margin-top: var(--section-gap);">
+              <img
+                src="site/assets/ticket-chaser/ui/intro/hero-board.png"
+                alt="The Ticket Chaser Board"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+
+            <!-- Body Copy Text -->
+            <p class="intro-body-text" 
+               style="margin-top: var(--logo-mt); padding-left: var(--p-px); padding-right: var(--p-px); font-size: var(--p-size);">
+              Collect movie titles &amp;<br />get a chance to win*<br />free movie tickets.
+            </p>
+
+            <!-- CTA Play Button -->
+            <div class="intro-cta-zone">
+              <a 
+                href="#" 
+                data-goto="registration" 
+                class="intro-screen__play" 
+                aria-label="Play now"
+              >
+                <img
+                  src="site/assets/ticket-chaser/ui/intro/s1-button.webp"
+                  alt=""
+                  width="340"
+                  height="84"
+                  decoding="async"
+                  draggable="false"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+      </div><!-- /data-screen="intro" -->
+      <div data-screen="registration" class="experience-screen" hidden aria-hidden="true">
+<section class="registration-screen" aria-labelledby="reg-title">
+        <div
+          class="registration-screen__bg"
+          style="background-image: url(site/assets/ticket-chaser/ui/intro/bg-w-o-flag.webp)"
+          aria-hidden="true"
+        ></div>
+        <img
+          class="experience-brand-logo"
+          src="site/assets/ticket-chaser/ui/intro/pvr-inox-logo.webp"
+          alt="PVR INOX"
+          width="272"
+          height="80"
+          decoding="async"
+          draggable="false"
+        />
+        <form class="registration-screen__layer">
+          <header class="registration-screen__intro">
+            <h1 id="reg-title" class="registration-screen__title">Register. Play. Win.</h1>
+            <p class="registration-screen__subtitle">
+              Fill the details to receive your reward.
+            </p>
+          </header>
+
+          <div class="registration-screen__fields">
+              <div class="registration-screen__field">
+                <label class="registration-screen__label" for="reg-name">Your Name</label>
+                <div class="registration-screen__control">
+                  <span class="registration-screen__icon" aria-hidden="true">
+                    <img
+                      src="site/assets/ticket-chaser/ui/registration/name.webp"
+                      alt=""
+                      width="24"
+                      height="24"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </span>
+                  <input
+                    id="reg-name"
+                    class="registration-screen__input"
+                    type="text"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Enter your name"
+                    maxlength="20"
+                    pattern="[A-Za-z\s]+"
+                    title="Letters only"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="registration-screen__field">
+                <label class="registration-screen__label" for="reg-city">City</label>
+                <div class="registration-screen__control">
+                  <span class="registration-screen__icon" aria-hidden="true">
+                    <img
+                      src="site/assets/ticket-chaser/ui/registration/city.webp"
+                      alt=""
+                      width="24"
+                      height="24"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </span>
+                  <input
+                    id="reg-city"
+                    class="registration-screen__input"
+                    type="text"
+                    name="city"
+                    autocomplete="address-level2"
+                    placeholder="Enter your city"
+                    maxlength="25"
+                    pattern="[A-Za-z\s]+"
+                    title="Letters only"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="registration-screen__field">
+                <label class="registration-screen__label" for="reg-mobile">Mobile Number</label>
+                <div class="registration-screen__control">
+                  <span class="registration-screen__icon" aria-hidden="true">
+                    <img
+                      src="site/assets/ticket-chaser/ui/registration/mobile.webp"
+                      alt=""
+                      width="24"
+                      height="24"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </span>
+                  <input
+                    id="reg-mobile"
+                    class="registration-screen__input"
+                    type="tel"
+                    name="mobile"
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    placeholder="Enter your number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                    aria-describedby="reg-mobile-format"
+                  />
+                </div>
+                <span id="reg-mobile-format" class="visually-hidden">
+                  Enter your 10-digit mobile number without the country code.
+                </span>
+              </div>
+
+              <fieldset class="registration-screen__consents">
+                <legend class="visually-hidden">Consent</legend>
+                <label class="registration-screen__check">
+                  <input id="reg-terms" type="checkbox" name="terms" required />
+                  <span class="registration-screen__check-text">
+                    I AGREE TO THE
+                    <a href="#" class="registration-screen__link">TERMS &amp; CONDITIONS</a>
+                    AND
+                    <a href="#" class="registration-screen__link">PRIVACY POLICY</a>
+                  </span>
+                </label>
+              </fieldset>
+          </div>
+
+          <div class="registration-screen__footer">
+            <button
+              type="submit"
+              class="registration-screen__submit"
+              disabled
+              aria-disabled="true"
+              aria-label="Register"
+            >
+              <img
+                src="site/assets/ticket-chaser/ui/registration/s2-button.webp"
+                alt=""
+                width="288"
+                height="84"
+                decoding="async"
+                draggable="false"
+              />
+            </button>
+          </div>
+        </form>
+      </section>
+      </div>
+      <div data-screen="instructions" class="experience-screen" hidden aria-hidden="true">
+<section class="rules-screen" aria-labelledby="rules-title-hidden">
+        <h1 id="rules-title-hidden" class="visually-hidden">How to play — The Ticket Chaser</h1>
+        <div
+          class="rules-screen__bg"
+          style="background-image: url(site/assets/ticket-chaser/ui/intro/s1-bg.webp)"
+          aria-hidden="true"
+        ></div>
+        <img
+          class="experience-brand-logo"
+          src="site/assets/ticket-chaser/ui/intro/pvr-inox-logo.webp"
+          alt="PVR INOX"
+          width="272"
+          height="80"
+          decoding="async"
+          draggable="false"
+        />
+        <video
+          id="rules-camera-warmup"
+          class="rules-screen__camera-warmup"
+          autoplay
+          playsinline
+          muted
+          aria-hidden="true"
+        ></video>
+        <div class="rules-screen__layer">
+          <div class="rules-screen__mid">
+            <!-- Small Screen layout (single image) -->
+            <img
+              class="rules-screen__instructions rules-screen__instructions--small"
+              src="site/assets/ticket-chaser/ui/intro/instructions.webp"
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
+            <!-- Big Screen layout (cropped containers) -->
+            <div class="rules-screen__board-container rules-screen__board-container--big">
+              <img
+                src="site/assets/ticket-chaser/ui/intro/instructions.webp"
+                alt="How to play"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+            <div class="rules-screen__cards-container rules-screen__cards-container--big">
+              <img
+                src="site/assets/ticket-chaser/ui/intro/instructions.webp"
+                alt="Instructions"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+          </div>
+          <footer class="rules-screen__foot">
+            <div class="rules-screen__choose-block">
+              <!-- Small Screen layout (choose image) -->
+              <img
+                class="rules-screen__choose rules-screen__choose--small"
+                src="site/assets/ticket-chaser/ui/intro/choose.webp"
+                alt="Choose your character"
+                decoding="async"
+                draggable="false"
+              />
+              <!-- Big Screen layout (choose text) -->
+              <p class="rules-screen__choose-text rules-screen__choose-text--big">Choose your avatar</p>
+              
+              <div class="rules-screen__pick" role="group" aria-label="Choose your character">
+              <button type="button" class="rules-screen__pick-btn" data-character="boy" aria-pressed="false">
+                <img
+                  src="site/assets/ticket-chaser/ui/registration/boy.webp"
+                  alt="Play as boy"
+                  width="160"
+                  height="200"
+                  decoding="async"
+                  draggable="false"
+                />
+              </button>
+              <button type="button" class="rules-screen__pick-btn" data-character="girl" aria-pressed="false">
+                <img
+                  src="site/assets/ticket-chaser/ui/registration/girl.webp"
+                  alt="Play as girl"
+                  width="160"
+                  height="200"
+                  decoding="async"
+                  draggable="false"
+                />
+              </button>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </section>
+      </div>
+      <div data-screen="gameplay" class="experience-screen" hidden aria-hidden="true">
+<div class="gameplay-viewport">
+        <video
+          id="camera-feed"
+          class="gameplay-viewport__camera"
+          autoplay
+          playsinline
+          muted
+          aria-hidden="true"
+        ></video>
+        <canvas id="game-canvas" class="gameplay-viewport__canvas" aria-label="3D game scene"></canvas>
+        <img
+          class="gameplay-viewport__flags"
+          src="site/assets/ticket-chaser/ui/intro/flags.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable="false"
+        />
+        <div id="game-hud" class="gameplay-hud" hidden>
+          <div class="gameplay-hud__chip gameplay-hud__chip--tickets">
+            <span class="gameplay-hud__label">Ticket</span>
+            <span id="game-tickets-collected" class="gameplay-hud__value" aria-live="polite">00</span>
+          </div>
+          <div class="gameplay-hud__chip gameplay-hud__chip--timer">
+            <span class="gameplay-hud__label">Time</span>
+            <span id="game-timer" class="gameplay-hud__value" role="timer">30</span>
+          </div>
+          <div class="gameplay-hud__chip gameplay-hud__chip--score">
+            <span class="gameplay-hud__label">Score</span>
+            <span id="game-score" class="gameplay-hud__value">0</span>
+          </div>
+        </div>
+        <div id="game-countdown" class="gameplay-viewport__countdown" aria-hidden="true" hidden></div>
+        <p id="game-load-status" class="gameplay-viewport__status" role="status">Loading scene…</p>
+      </div>
+      </div>
+      <div data-screen="win" class="experience-screen" hidden aria-hidden="true">
+<section class="win-result-screen" aria-labelledby="win-result-title-hidden">
+        <div
+          class="win-result-screen__bg"
+          style="background-image: url(site/assets/ticket-chaser/ui/intro/bg-w-o-flag.webp)"
+          aria-hidden="true"
+        ></div>
+        <img
+          class="win-result-screen__logo"
+          src="site/assets/ticket-chaser/ui/results/s4-win-logo.webp"
+          alt=""
+          width="390"
+          height="120"
+          decoding="async"
+          draggable="false"
+        />
+        <div class="win-result-screen__hero">
+          <div class="win-result-screen__stage">
+            <img
+              class="win-result-screen__confetti"
+              src="site/assets/ticket-chaser/ui/results/s4-win-confetti.webp"
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
+            <img
+              class="win-result-screen__ticket"
+              src="site/assets/ticket-chaser/ui/results/s4-win-golden-ticket.webp"
+              alt="PVR INOX Golden Ticket"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+        </div>
+        <div class="win-result-screen__layer">
+          <h1 id="win-result-title-hidden" class="visually-hidden">Good one — you cleared the chase</h1>
+          <div class="win-scoreboard" aria-label="Your results">
+            <div class="win-scoreboard__panel">
+              <div class="win-scoreboard__section">
+                <div class="win-scoreboard__banner">
+                  <span class="win-scoreboard__star" aria-hidden="true">★</span>
+                  <span>Movies collected</span>
+                  <span class="win-scoreboard__star" aria-hidden="true">★</span>
+                </div>
+                <p class="win-scoreboard__fraction" aria-label="Movies collected">
+                  <span data-result-collected>0</span><span class="win-scoreboard__slash">/</span><span data-result-total>10</span>
+                </p>
+              </div>
+              <div class="win-scoreboard__divider" aria-hidden="true">
+                <span class="win-scoreboard__dash"></span>
+                <span class="win-scoreboard__divider-star">★</span>
+                <span class="win-scoreboard__dash"></span>
+              </div>
+              <div class="win-scoreboard__section">
+                <p class="win-scoreboard__score-label">
+                  <span class="win-scoreboard__accent" aria-hidden="true"></span>
+                  Your score
+                  <span class="win-scoreboard__accent win-scoreboard__accent--right" aria-hidden="true"></span>
+                </p>
+                <p class="win-scoreboard__score-value" data-result-score>0</p>
+              </div>
+            </div>
+          </div>
+          <footer class="win-result-screen__foot">
+            <a href="#" data-goto="gameplay" class="win-result-screen__cta" aria-label="Play again">
+              <img
+                src="site/assets/ticket-chaser/ui/results/s4-play-again.webp"
+                alt=""
+                width="232"
+                height="84"
+                decoding="async"
+                draggable="false"
+              />
+            </a>
+            <a href="#" data-goto="leaderboard" class="win-result-screen__cta" aria-label="View leaderboard">
+              <img
+                src="site/assets/ticket-chaser/ui/results/s4-view-leaderboard.webp"
+                alt=""
+                width="332"
+                height="84"
+                decoding="async"
+                draggable="false"
+              />
+            </a>
+          </footer>
+        </div>
+      </section>
+      </div>
+      <div data-screen="lose" class="experience-screen" hidden aria-hidden="true">
+<section class="win-result-screen lose-result-screen" aria-labelledby="lose-result-title-hidden">
+        <div
+          class="win-result-screen__bg"
+          style="background-image: url(site/assets/ticket-chaser/ui/intro/bg-w-o-flag.webp)"
+          aria-hidden="true"
+        ></div>
+        <img
+          class="win-result-screen__logo"
+          src="site/assets/ticket-chaser/ui/results/s4-lose-logo.webp"
+          alt=""
+          width="390"
+          height="120"
+          decoding="async"
+          draggable="false"
+        />
+        <div class="win-result-screen__hero">
+          <div class="win-result-screen__stage">
+            <img
+              class="win-result-screen__confetti"
+              src="site/assets/ticket-chaser/ui/results/s6-lose-popcorn.webp"
+              alt=""
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+        </div>
+        <div class="win-result-screen__layer">
+          <h1 id="lose-result-title-hidden" class="visually-hidden">Game over</h1>
+          <div class="win-scoreboard" aria-label="Your results">
+            <div class="win-scoreboard__panel">
+              <div class="win-scoreboard__section">
+                <div class="win-scoreboard__banner">
+                  <span class="win-scoreboard__star" aria-hidden="true">★</span>
+                  <span>Movies collected</span>
+                  <span class="win-scoreboard__star" aria-hidden="true">★</span>
+                </div>
+                <p class="win-scoreboard__fraction" aria-label="Movies collected">
+                  <span data-result-collected>0</span><span class="win-scoreboard__slash">/</span><span data-result-total>10</span>
+                </p>
+              </div>
+              <div class="win-scoreboard__divider" aria-hidden="true">
+                <span class="win-scoreboard__dash"></span>
+                <span class="win-scoreboard__divider-star">★</span>
+                <span class="win-scoreboard__dash"></span>
+              </div>
+              <div class="win-scoreboard__section">
+                <p class="win-scoreboard__score-label">
+                  <span class="win-scoreboard__accent" aria-hidden="true"></span>
+                  Your score
+                  <span class="win-scoreboard__accent win-scoreboard__accent--right" aria-hidden="true"></span>
+                </p>
+                <p class="win-scoreboard__score-value" data-result-score>0</p>
+              </div>
+            </div>
+          </div>
+          <footer class="win-result-screen__foot">
+            <a href="#" data-goto="gameplay" class="win-result-screen__cta" aria-label="Play again">
+              <img
+                src="site/assets/ticket-chaser/ui/results/s4-play-again.webp"
+                alt=""
+                width="232"
+                height="84"
+                decoding="async"
+                draggable="false"
+              />
+            </a>
+            <a href="#" data-goto="leaderboard" class="win-result-screen__cta" aria-label="View leaderboard">
+              <img
+                src="site/assets/ticket-chaser/ui/results/s4-view-leaderboard.webp"
+                alt=""
+                width="332"
+                height="84"
+                decoding="async"
+                draggable="false"
+              />
+            </a>
+          </footer>
+        </div>
+      </section>
+      </div>
+      <div data-screen="leaderboard" class="experience-screen" hidden aria-hidden="true">
+<section class="leaderboard-screen" aria-labelledby="leaderboard-title-hidden">
+        <div
+          class="leaderboard-screen__bg"
+          style="background-image: url(site/assets/ticket-chaser/ui/intro/bg-w-o-flag.webp)"
+          aria-hidden="true"
+        ></div>
+        <img
+          class="experience-brand-logo"
+          src="site/assets/ticket-chaser/ui/intro/pvr-inox-logo.webp"
+          alt="PVR INOX"
+          width="272"
+          height="80"
+          decoding="async"
+          draggable="false"
+        />
+        <div class="leaderboard-screen__layer">
+          <h1 id="leaderboard-title-hidden" class="visually-hidden">Leaderboard</h1>
+          <div class="leaderboard-screen__hero">
+            <img
+              class="leaderboard-screen__headline"
+              src="site/assets/ticket-chaser/ui/intro/greate%20score.png"
+              alt="Great going! Keep up your score to win."
+              width="640"
+              height="200"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <div class="leaderboard-screen__body">
+            <article class="leaderboard-panel">
+              <div class="leaderboard-panel__tab" aria-hidden="true">
+                <span class="leaderboard-panel__tab-text">Leaderboard</span>
+              </div>
+              <div class="leaderboard-panel__shell">
+                <table class="leaderboard-table">
+                  <caption class="visually-hidden">Top scores this week.</caption>
+                  <colgroup>
+                    <col class="leaderboard-table__col leaderboard-table__col--rank" span="1" />
+                    <col class="leaderboard-table__col leaderboard-table__col--name" span="1" />
+                    <col class="leaderboard-table__col leaderboard-table__col--city" span="1" />
+                    <col class="leaderboard-table__col leaderboard-table__col--score" span="1" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">Rank</th>
+                      <th scope="col">Player name</th>
+                      <th scope="col">City</th>
+                      <th scope="col">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td colspan="4">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+            <p class="leaderboard-screen__note">
+              <span class="leaderboard-screen__note-star" aria-hidden="true">★</span>
+              Top 100 to win exciting rewards
+            </p>
+          </div>
+          <footer class="leaderboard-screen__foot">
+            <a href="#" data-goto="gameplay" class="leaderboard-screen__cta" aria-label="Play again">
+              <img
+                src="site/assets/ticket-chaser/ui/results/s4-play-again.webp"
+                alt=""
+                width="232"
+                height="84"
+                decoding="async"
+                draggable="false"
+              />
+            </a>
+          </footer>
+        </div>
+      </section>
+      </div>
+    </div>
+    <script type="module" src="site/js/lib/music.js"></script>
+    <script type="module" src="site/js/lib/prefetch.js"></script>
+    <script type="module" src="site/js/app.js"></script>
+  </body>
+</html>

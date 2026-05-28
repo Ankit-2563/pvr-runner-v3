@@ -1,0 +1,55 @@
+/* Lose result overrides — load after pages/win.css (site/pages/lose.html) */
+
+.lose-result-screen {
+  --lose-logo-gap: clamp(0.65rem, 3dvh, 1.35rem);
+  --lose-logo-band: calc(
+    env(safe-area-inset-top, 0px) + var(--lose-logo-gap) + 21vw
+  );
+  --lose-foot-stack: clamp(11rem, 36dvh, 15rem);
+}
+
+.lose-result-screen .win-result-screen__logo {
+  top: calc(env(safe-area-inset-top, 0px) + var(--lose-logo-gap));
+  left: 50%;
+  right: auto;
+  width: 70%;
+  max-width: 70%;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+/* Hero band between logo bottom and scoreboard top */
+.lose-result-screen .win-result-screen__hero {
+  top: var(--lose-logo-band);
+  bottom: var(--lose-foot-stack);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lose-result-screen .win-result-screen__stage {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lose-result-screen .win-result-screen__confetti {
+  width: clamp(10rem, 60vw, 18rem);
+  max-width: 100%;
+  height: auto;
+  align-self: center;
+  justify-self: center;
+}
+
+@media (max-height: 680px) {
+  .lose-result-screen {
+    --lose-logo-gap: clamp(0.5rem, 2dvh, 1rem);
+    --lose-logo-band: calc(
+      env(safe-area-inset-top, 0px) + var(--lose-logo-gap) + 19vw
+    );
+    --lose-foot-stack: clamp(10rem, 34dvh, 13rem);
+  }
+}

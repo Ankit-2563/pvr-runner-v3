@@ -1,0 +1,108 @@
+/* Desktop gate — site/pages/desktop.html */
+
+.experience-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 2rem;
+  max-width: 28rem;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.experience-screen--center {
+  justify-content: center;
+  text-align: center;
+}
+
+.experience-brand {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.75rem;
+}
+
+.experience-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.experience-body {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.92;
+  margin: 0 0 1.25rem;
+}
+
+.experience-key-visual {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #2d1b4e 0%, #7b2cbf 40%, #ff9f1c 100%);
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.experience-form label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+  text-align: left;
+  opacity: 0.9;
+}
+
+.experience-form input[type='text'],
+.experience-form input[type='tel'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.35);
+  color: inherit;
+  margin-bottom: 0.85rem;
+  font: inherit;
+}
+
+.experience-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  text-align: left;
+  margin-bottom: 0.65rem;
+}
+
+.experience-check input {
+  margin-top: 0.2rem;
+}
+
+.experience-list {
+  text-align: left;
+  padding-left: 1.1rem;
+  margin: 0 0 1rem;
+  line-height: 1.45;
+  font-size: 0.9rem;
+}
+
+.experience-countdown {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 2rem 0;
+  text-shadow: 0 4px 24px rgba(247, 37, 133, 0.45);
+}
+
+.experience-result-art {
+  width: min(14rem, 70vw);
+  max-height: 10rem;
+  object-fit: contain;
+  margin: 0 auto 1rem;
+  border-radius: 12px;
+}

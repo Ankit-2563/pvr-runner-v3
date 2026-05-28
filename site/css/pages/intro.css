@@ -1,0 +1,311 @@
+/* Intro / Play now — index.html
+ * Combined: small screen (< 360px) uses small layout;
+ *           big screen (≥ 360px) uses big layout.
+ * ─────────────────────────────────────────────────── */
+
+/* ── Big-screen CSS custom properties (≥ 360px) ─────────────────────────── */
+/* Declared at root level so they cascade everywhere on big devices.         */
+:root {
+  --screen-px: 16px;
+  --logo-mt: 20px;
+  --section-gap: clamp(36px, 9vh, 80px);
+  --cta-px: 32px;
+  --cta-py: 14px;
+  --cta-radius: 12px;
+  --p-px: 24px;
+  --safe-bottom: max(100px, calc(env(safe-area-inset-bottom) + 40px));
+
+  /* Base & fallback values (360px wide) */
+  --hero-height: clamp(200px, 40vh, 340px);
+  --p-size: 17px;
+}
+
+@media (min-width: 375px) {
+  :root {
+    --hero-height: clamp(200px, 42vh, 340px);
+    --p-size: 18px;
+  }
+}
+
+@media (min-width: 390px) {
+  :root {
+    --hero-height: clamp(200px, 46vh, 340px);
+    --p-size: 19px;
+  }
+}
+
+@media (min-width: 412px) {
+  :root {
+    --hero-height: clamp(200px, 45vh, 340px);
+    --p-size: 19px;
+  }
+}
+
+@media (min-width: 430px) {
+  :root {
+    --hero-height: clamp(200px, 48vh, 340px);
+    --p-size: 21px;
+  }
+}
+
+/* Short viewport font-size overrides */
+@media (max-height: 700px) {
+  :root {
+    --p-size: 14px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 375px) {
+  :root {
+    --p-size: 15px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SMALL SCREEN  (< 360px)  —  CLIENT-PROVIDED, UNCHANGED
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 359px) {
+  /* Hide the big-screen section on small phones */
+  .intro-screen--big {
+    display: none !important;
+  }
+
+  .intro-screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .intro-screen__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  .intro-screen__layer {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    max-height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    justify-items: center;
+    align-content: stretch;
+    row-gap: 0.5rem;
+    padding-top: calc(0.5rem + env(safe-area-inset-top, 0px) + var(--brand-logo-drop, 2%));
+    padding-left: calc(var(--page-pad-inline, 1rem) + env(safe-area-inset-left, 0px));
+    padding-right: calc(var(--page-pad-inline, 1rem) + env(safe-area-inset-right, 0px));
+    padding-bottom: calc(var(--page-pad-bottom, 1rem) + 12dvh + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Three bands: board → headline art → Play now */
+  .intro-screen__col {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .intro-screen__col--board {
+    justify-content: center;
+  }
+
+  .intro-screen__col--cta {
+    padding-top: 0.25rem;
+  }
+
+  .intro-screen__col--spacer {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .intro-screen__col--board.intro-screen__col--spacer {
+    min-height: min(46dvh, 88vw);
+  }
+
+  .intro-screen__col--copy.intro-screen__col--spacer {
+    min-height: min(28dvh, 70vw);
+  }
+
+  .intro-screen__board {
+    width: clamp(12rem, 70vw, 22rem);
+    max-width: 100%;
+    height: auto;
+    max-height: min(46dvh, 88vw);
+    object-fit: contain;
+  }
+
+  .intro-screen__copy {
+    display: block;
+    width: clamp(14rem, 85vw, 26rem);
+    max-width: 100%;
+    height: auto;
+    max-height: min(28dvh, 70vw);
+    object-fit: contain;
+  }
+
+  .intro-screen__play {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .intro-screen__play:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Small-screen height tweaks (still only for < 360px) */
+@media (max-width: 359px) and (max-height: 680px) {
+  .intro-screen__board {
+    max-height: min(38dvh, 78vw);
+  }
+
+  .intro-screen__copy {
+    max-height: min(22dvh, 62vw);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BIG SCREEN  (≥ 360px)  —  DEVELOPER-CREATED
+   ══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 360px) {
+  /* Hide the small-screen section on big phones */
+  .intro-screen--small {
+    display: none !important;
+  }
+
+  .intro-screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro-screen__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Layout Container */
+  .intro-layout {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Logo Zone */
+  .intro-logo-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: auto;
+  }
+
+  .intro-logo-zone img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Hero Board Zone */
+  .intro-hero-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .intro-hero-zone img {
+    width: 100%;
+    height: auto;
+    max-height: var(--hero-height);
+    object-fit: contain;
+  }
+
+  /* Body Paragraph */
+  .intro-body-text {
+    color: #000000;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.5;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  /* CTA Button Zone */
+  .intro-cta-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  .intro-screen__play {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .intro-screen__play:active {
+    transform: scale(0.95);
+  }
+
+  .intro-screen__play img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--experience-cta-img-height, clamp(2.75rem, 12vw, 4.25rem));
+    min-height: var(--experience-cta-img-height, clamp(2.75rem, 12vw, 4.25rem));
+    max-height: var(--experience-cta-img-height, clamp(2.75rem, 12vw, 4.25rem));
+    object-fit: contain;
+    margin-inline: auto;
+  }
+}
