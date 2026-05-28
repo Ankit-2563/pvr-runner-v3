@@ -265,7 +265,7 @@
   }
 
   .rules-screen__board-container {
-    width: clamp(18.5rem, 85vw, 24rem);
+    width: clamp(15.5rem, 72vw, 20rem);
     max-width: 92%;
     aspect-ratio: 3.18;
     overflow: hidden;
@@ -286,7 +286,7 @@
   }
 
   .rules-screen__cards-container {
-    width: clamp(18.5rem, 85vw, 24rem);
+    width: clamp(15.5rem, 72vw, 20rem);
     max-width: 92%;
     aspect-ratio: 0.914;
     overflow: hidden;
